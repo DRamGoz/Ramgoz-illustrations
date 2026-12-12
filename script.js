@@ -1,11 +1,14 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
+const siteHeader = document.querySelector(".site-header");
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
   menuToggle.querySelector(".sr-only").textContent = isExpanded ? "Abrir menú" : "Cerrar menú";
   siteNav.classList.toggle("is-open", !isExpanded);
+  siteHeader.classList.toggle("menu-open", !isExpanded);
+  document.body.classList.toggle("menu-open", !isExpanded);
 });
 
 siteNav.querySelectorAll("a").forEach((link) => {
@@ -13,6 +16,8 @@ siteNav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.querySelector(".sr-only").textContent = "Abrir menú";
     siteNav.classList.remove("is-open");
+    siteHeader.classList.remove("menu-open");
+    document.body.classList.remove("menu-open");
   });
 });
 
